@@ -37,8 +37,7 @@ public class Hammer : NetworkBehaviour, IAfterTick
     [SerializeField] private float _handleRadius = 0.4f;
     [SerializeField] private LayerMask _hitMask = ~0;
 
-    [Tooltip("튕겨 나가는 정도. 0이면 닿은 지점의 해머 속도만큼만 밀려 해머에 붙어 가고, 1이면 그 두 배로 튕김.\n" +
-             "해머는 휠보다 훨씬 무거운 것으로 봄.")]
+    [Tooltip("서로 접근하는 속도에 적용할 반발 계수. 타격 시 수평 반동과 짧은 도약을 한 번 적용함.")]
     [Range(0f, 1f)][SerializeField] private float _restitution = 0.3f;
 
     private readonly Collider[] _overlapBuffer = new Collider[32];
@@ -51,7 +50,7 @@ public class Hammer : NetworkBehaviour, IAfterTick
     private Vector3 _headEndB;
     private float _headCapsuleRadius;
     private TickVisualInterpolator _visual;
-    private int _lastSoundSweep = int.MinValue;
+    private int _lastStrikeSweep = int.MinValue;
 
     private void Awake()
     {
@@ -87,6 +86,7 @@ public class Hammer : NetworkBehaviour, IAfterTick
         if (!enabled)
             return;
 
+        _lastStrikeSweep = int.MinValue;
         Quaternion rotation = GetArmRotation(GetAngle((float)Runner.SimulationTime));
         _arm.transform.rotation = rotation;
         _arm.rotation = rotation;
@@ -133,6 +133,8 @@ public class Hammer : NetworkBehaviour, IAfterTick
 
     private void TryHit(float time, Quaternion armRotation)
     {
+        int sweep = Mathf.FloorToInt((time / Mathf.Max(.01f, _period) + _phaseOffset + .25f) * 2f);
+        if (sweep == _lastStrikeSweep) return;
         Vector3 pivot = _arm.position;
         Vector3 headPosition = pivot + armRotation * _headOffset;
 
@@ -141,20 +143,23 @@ public class Hammer : NetworkBehaviour, IAfterTick
         int count = Physics.OverlapCapsuleNonAlloc(
             pivot, headPosition, _handleRadius, _overlapBuffer, _hitMask, QueryTriggerInteraction.Ignore);
         if (TryHitWheel(count, time, pivot, pivot, headPosition))
+        {
+            _lastStrikeSweep = sweep;
             return;
+        }
 
         if (_hasHeadCapsule)
         {
             Vector3 a = pivot + armRotation * _headEndA;
             Vector3 b = pivot + armRotation * _headEndB;
             count = Physics.OverlapCapsuleNonAlloc(a, b, _headCapsuleRadius, _overlapBuffer, _hitMask, QueryTriggerInteraction.Ignore);
-            TryHitWheel(count, time, pivot, a, b);
+            if (TryHitWheel(count, time, pivot, a, b)) _lastStrikeSweep = sweep;
         }
         else
         {
             count = Physics.OverlapSphereNonAlloc(
                 headPosition, _hitRadius, _overlapBuffer, _hitMask, QueryTriggerInteraction.Ignore);
-            TryHitWheel(count, time, pivot, headPosition, headPosition);
+            if (TryHitWheel(count, time, pivot, headPosition, headPosition)) _lastStrikeSweep = sweep;
         }
     }
 
@@ -187,7 +192,7 @@ public class Hammer : NetworkBehaviour, IAfterTick
     {
         for (int i = 0; i < count; i++)
         {
-            SphereDriver sphere = FindWheel(_overlapBuffer[i], out bool hitBall);
+            SphereDriver sphere = FindWheel(_overlapBuffer[i]);
             if (sphere == null)
                 continue;
 
@@ -200,10 +205,7 @@ public class Hammer : NetworkBehaviour, IAfterTick
             Vector3 onSegment = ClosestOnSegment(segA, segB, center);
             Vector3 normal = center - onSegment;
 
-            // 판만 닿았으면(손잡이가 데크를 침) 옆으로만 밂.
-            if (!hitBall)
-                normal.y = 0f;
-
+            normal.y = 0f;
             if (normal.sqrMagnitude < 1e-6f)
                 continue;
             normal.Normalize();
@@ -213,16 +215,10 @@ public class Hammer : NetworkBehaviour, IAfterTick
 
             // 다가오는 성분만큼 되튕김. 이미 해머보다 빨리 멀어지는 중이면 그대로 둠.
             float approach = Vector3.Dot(body.linearVelocity - hammerVelocity, normal);
-            if (approach >= 0f)
+            if (approach > -0.5f)
                 continue;
 
-            sphere.ApplyKnockback(-(1f + _restitution) * approach * normal);
-            int sweep = Mathf.FloorToInt((time / Mathf.Max(.01f, _period) + _phaseOffset + .25f) * 2f);
-            if (sweep != _lastSoundSweep)
-            {
-                _lastSoundSweep = sweep;
-                sphere.ReportImpactSound(onSegment, -approach, hammer: true);
-            }
+            sphere.ApplyHammerStrike(normal, -(1f + _restitution) * approach, onSegment);
             return true;
         }
         return false;
@@ -247,10 +243,9 @@ public class Hammer : NetworkBehaviour, IAfterTick
     }
 
     /// <summary>공 콜라이더면 그 휠, 판(데크·울타리) 콜라이더면 판이 따라가는 휠을 찾음.</summary>
-    private static SphereDriver FindWheel(Collider hit, out bool hitBall)
+    private static SphereDriver FindWheel(Collider hit)
     {
         SphereDriver sphere = hit.GetComponentInParent<SphereDriver>();
-        hitBall = sphere != null;
         if (sphere != null)
             return sphere;
 

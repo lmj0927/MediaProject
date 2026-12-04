@@ -26,12 +26,14 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     private ObstacleMotionRegistry _obstacleMotions;
     private TransportRecovery _transportRecovery;
     private PlayerInputReader _playerInput;
+    private CourseArrivalSequence arrival;
 
     /// <summary>접속 중인 플레이어별 스폰된 아바타.</summary>
     private readonly Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
 
     private void Awake()
     {
+        if (_transport != null) arrival = _transport.GetComponent<CourseArrivalSequence>();
         if (_transport != null && _waterSurface != null && _spawnPoint != null)
             _transportRecovery = new TransportRecovery(_transport, _waterSurface, _spawnPoint, _checkpoints, _spawnedCharacters);
     }
@@ -42,6 +44,24 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
 
     private void OnDisable() => _playerInput?.Disable();
+
+    private void OnDestroy()
+    {
+        if (_runner != null && _roomSession != null)
+            _runner.RemoveCallbacks(this);
+    }
+
+    internal bool TryGetAvatar(PlayerRef player, out NetworkObject avatar) =>
+        _spawnedCharacters.TryGetValue(player, out avatar);
+
+    internal void EnterPortal(PlayerRef player)
+    {
+        if (_spawnedCharacters.Remove(player, out var avatar))
+        {
+            avatar.GetComponent<Player>().ReleaseHoldRelationships();
+            _runner.Despawn(avatar);
+        }
+    }
 
     /// <summary>Player 액션 맵에서 Move/Jump/Hold/Throw/Stamp를 찾아 활성화한다.</summary>
     private void BindInputActions()
@@ -87,37 +107,37 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         if (!runner.IsServer || _spawnedCharacters.ContainsKey(player))
             return;
 
-        if (_roomSession == null)
+        NetworkObject prefab = null;
+        Vector3 position = _transportRecovery?.GetSpawnPosition() ?? _spawnPoint.position;
+        if (_roomSession != null)
         {
-            Vector3 spawn = _transportRecovery?.GetSpawnPosition() ?? _spawnPoint.position;
-            _spawnedCharacters.Add(player, runner.Spawn(_playerPrefab, spawn, Quaternion.identity, player));
-            return;
+            if (!_roomSession.TryGetSelection(player, out var selection)) return;
+            prefab = selection.Prefab;
+            if (_transportRecovery != null)
+            {
+                int playerCount = 0;
+                foreach (var _ in runner.ActivePlayers) playerCount++;
+                position = _transportRecovery.GetGroupSpawnPosition(_spawnedCharacters.Count, playerCount);
+            }
+            else
+            {
+                Vector3 offset = new Vector3(selection.Character % 3 - 1, 0f, selection.Character / 3 - 0.5f) * 1.15f;
+                position = _spawnPoint.position + _spawnPoint.rotation * offset;
+            }
         }
-
-        if (!_roomSession.TryGetSelection(player, out var selection))
-            return;
-
-        Vector3 position;
-        if (_transportRecovery != null)
-        {
-            int playerCount = 0;
-            foreach (var _ in runner.ActivePlayers) playerCount++;
-            position = _transportRecovery.GetGroupSpawnPosition(_spawnedCharacters.Count, playerCount);
-        }
-        else
-        {
-            Vector3 offset = new Vector3(selection.Character % 3 - 1, 0f, selection.Character / 3 - 0.5f) * 1.15f;
-            position = _spawnPoint.position + _spawnPoint.rotation * offset;
-        }
-        var avatar = runner.Spawn(selection.Prefab, position,
-            Quaternion.identity, player);
+        int slot = arrival != null && arrival.IsPresenting ? arrival.FreeSlot() : -1;
+        if (slot >= 0) position = arrival.PositionAt(slot, arrival.Elapsed, out _);
+        var rotation = slot >= 0 ? Quaternion.LookRotation(arrival.Forward) : Quaternion.identity;
+        var avatar = prefab != null ? runner.Spawn(prefab, position, rotation, player)
+                                    : runner.Spawn(_playerPrefab, position, rotation, player);
         _spawnedCharacters.Add(player, avatar);
+        if (slot >= 0) arrival.Board(avatar.GetComponent<Player>(), slot);
     }
 
     /// <summary>퇴장한 플레이어 아바타를 Despawn한다.</summary>
     public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
     {
-        if (_spawnedCharacters.TryGetValue(player, out NetworkObject networkObject))
+        if (runner.IsServer && _spawnedCharacters.TryGetValue(player, out NetworkObject networkObject))
         {
             runner.Despawn(networkObject);
             _spawnedCharacters.Remove(player);

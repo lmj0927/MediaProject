@@ -49,7 +49,7 @@ public sealed class MemoryPath : NetworkBehaviour
 
     public override void FixedUpdateNetwork()
     {
-        if (!HasStateAuthority || HasDeparted)
+        if (!HasStateAuthority || HasDeparted || transportBody == null)
             return;
 
         Vector3 position = transportBody.position;

@@ -88,6 +88,7 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
 
 
     private Rigidbody body;
+    private CourseArrivalSequence boarding;
     private CenterOfMassSolver solver;
     private Quaternion currentTilt = Quaternion.identity;
     private float cachedSphereRadius = -1f;
@@ -307,6 +308,7 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
 
     private void Awake()
     {
+        boarding = GetComponent<CourseArrivalSequence>();
         body = GetComponent<Rigidbody>();
         solver = GetComponent<CenterOfMassSolver>();
 
@@ -367,7 +369,7 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
     {
         if (Object.HasStateAuthority)
         {
-            SimulateTilt(Runner.DeltaTime);
+            if (boarding == null || !boarding.IsPresenting) SimulateTilt(Runner.DeltaTime);
             NetTilt = PoseTilt;
         }
         else

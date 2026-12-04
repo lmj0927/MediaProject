@@ -106,7 +106,7 @@ public class GameCamera : MonoBehaviour
     private TransportSpeedFeel speedFeel;
     private Transform wheelVisual;
     private Transform localPlayer;
-    private bool followPlayer;
+    private bool followPlayer = true;
     private float nextSearch;
 
     private Vector3 focus;
@@ -120,6 +120,9 @@ public class GameCamera : MonoBehaviour
     private float framingBlend;
     private float framingBlendVelocity;
     private float localLookUp;
+    private Vector3? finishFocus;
+
+    internal void FrameFinishIsland(Vector3 center) => finishFocus = center + Vector3.up * 1.05f;
 
     private struct Shake
     {
@@ -193,6 +196,14 @@ public class GameCamera : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (finishFocus.HasValue)
+        {
+            Pose(finishFocus.Value, 19f, .47f, out var islandPosition, out var islandRotation);
+            float blend = 1f - Mathf.Exp(-Time.deltaTime * 4f);
+            transform.SetPositionAndRotation(Vector3.Lerp(transform.position, islandPosition, blend),
+                Quaternion.Slerp(transform.rotation, islandRotation, blend));
+            return;
+        }
         if (Time.unscaledTime >= nextSearch) Search();
         HandleInput();
         if (platform == null || wheelVisual == null) return;

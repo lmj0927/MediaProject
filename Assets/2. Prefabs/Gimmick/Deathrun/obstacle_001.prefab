@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8650898289579220421}
   - component: {fileID: 6799236262572891077}
   - component: {fileID: 6326050409467826973}
+  - component: {fileID: 4166570054113960228}
   m_Layer: 0
   m_Name: obstacle_001
   m_TagString: Untagged
@@ -192,3 +193,15 @@ MonoBehaviour:
     MinImpactfulCollisionAlignment: 0.3
     ImpactStartCorrectionTime: 0.1
     ImpactCorrectionTimeComplete: 0.3
+--- !u!114 &4166570054113960228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8372492374073117449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1e3784ecfded2a4085e621da8e8db54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotatingHammer

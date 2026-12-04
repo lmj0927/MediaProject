@@ -4746,17 +4746,25 @@ PrefabInstance:
       propertyPath: _period
       value: 8.8
       objectReference: {fileID: 0}
+    - target: {fileID: 4139243288707780663, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
+      propertyPath: _hitRadius
+      value: 2.1591434
+      objectReference: {fileID: 0}
+    - target: {fileID: 4139243288707780663, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
+      propertyPath: _handleRadius
+      value: 0.44698462
+      objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4764,7 +4772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 36.2
+      value: 53.868427
       objectReference: {fileID: 0}
     - target: {fileID: 7336744536022407732, guid: f0f1fb416fd941e428132730b09f50f8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9252,6 +9260,7 @@ MonoBehaviour:
   drawOffsetRadius: 1
   drawOccupants: 1
   markerSize: 0.25
+  showRuntimeHud: 1
   hudFontSize: 14
   hudAnchor: 1
   hudPosition: {x: 10, y: 10}

@@ -50,6 +50,7 @@ public class Sweeper : NetworkBehaviour
 
     private Quaternion armBase;
     private readonly Collider[] hits = new Collider[16];
+    private bool struckDuringContact;
 
     public float Speed => speed;
 
@@ -60,6 +61,7 @@ public class Sweeper : NetworkBehaviour
 
     public override void Spawned()
     {
+        struckDuringContact = false;
         if (arm != null) armBase = arm.localRotation;
     }
 
@@ -67,7 +69,7 @@ public class Sweeper : NetworkBehaviour
     {
         float time = (float)Runner.SimulationTime;
         Pose(time);
-        if (!Object.HasStateAuthority) return;
+        if (!Object.HasStateAuthority || !Runner.IsForward) return;
 
         Vector3 center = transform.position;
         Vector3 dir = Direction(time);
@@ -75,10 +77,11 @@ public class Sweeper : NetworkBehaviour
         for (int i = 0; i < count; i++)
         {
             var rb = hits[i].attachedRigidbody;
-            if (rb == null || rb.isKinematic || !rb.TryGetComponent<SphereDriver>(out _)) continue;
+            if (rb == null || rb.isKinematic || !rb.TryGetComponent<SphereDriver>(out var wheel)) continue;
             if (!rb.TryGetComponent<SphereCollider>(out var sphere)) continue;
-            Push(rb, sphere, center, dir);
+            if (Push(wheel, rb, sphere, center, dir)) return;
         }
+        struckDuringContact = false;
     }
 
     public override void Render()
@@ -92,13 +95,13 @@ public class Sweeper : NetworkBehaviour
     }
 
     /// <summary>휠이 막대에 닿았으면 막대가 움직이는 쪽으로 밀어냄.</summary>
-    private void Push(Rigidbody rb, SphereCollider sphere, Vector3 center, Vector3 dir)
+    private bool Push(SphereDriver wheel, Rigidbody rb, SphereCollider sphere, Vector3 center, Vector3 dir)
     {
         float radius = sphere.radius * Mathf.Max(rb.transform.lossyScale.x, rb.transform.lossyScale.y, rb.transform.lossyScale.z);
         Vector3 c = sphere.transform.TransformPoint(sphere.center);
 
         // 높이: 막대 높이 범위와 구가 겹치는지
-        if (c.y - radius > center.y + height || c.y + radius < center.y) return;
+        if (c.y - radius > center.y + height || c.y + radius < center.y) return false;
 
         // 수평면에서 막대(선분)와 구 중심의 가장 가까운 점
         Vector3 rel = c - center; rel.y = 0f;
@@ -111,29 +114,20 @@ public class Sweeper : NetworkBehaviour
         // 막대 높이에서 구의 단면 반지름
         float dy = Mathf.Clamp(c.y, center.y, center.y + height) - c.y;
         float slice = Mathf.Sqrt(Mathf.Max(0f, radius * radius - dy * dy));
-        if (distance >= slice + halfThickness) return;
+        if (distance >= slice + halfThickness) return false;
 
         Vector3 n = distance > 1e-4f ? away / distance : Vector3.Cross(Vector3.up, dir) * Mathf.Sign(speed);
         // 닿은 지점의 막대 속도
         Vector3 barVelocity = Vector3.Cross(Vector3.up * (speed * Mathf.Deg2Rad), closest);
-        float approach = Vector3.Dot(barVelocity, n);
-        if (approach <= 0f) { approach = 0f; }
-
-        Vector3 v = rb.linearVelocity;
-        float current = Vector3.Dot(v, n);
-        float target = Mathf.Max(approach * (1f + restitution), minPush);
-        if (current < target)
+        float closing = Vector3.Dot(barVelocity - rb.linearVelocity, n);
+        if (!struckDuringContact && closing >= .5f)
         {
-            v += n * (target - current);
-            if (v.y < lift) v.y = lift;
+            float rebound = Mathf.Max(closing * (1f + restitution), minPush);
+            wheel.ApplyHammerStrike(n, rebound, c - n * slice, Mathf.Max(4f, lift), matchSpin);
+            struckDuringContact = true;
         }
-        rb.linearVelocity = v;
         rb.position += n * (slice + halfThickness - distance);
-
-        if (!matchSpin) return;
-        Vector3 horizontal = new Vector3(v.x, 0f, v.z);
-        Vector3 yaw = Vector3.Project(rb.angularVelocity, Vector3.up);
-        rb.angularVelocity = Vector3.Cross(Vector3.up, horizontal) / radius + yaw;
+        return true;
     }
 
 #if UNITY_EDITOR
