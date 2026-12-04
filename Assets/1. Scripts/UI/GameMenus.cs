@@ -49,7 +49,14 @@ public sealed class GameMenus : MonoBehaviour
     {
         if (scrimFade != null)
             scrimFade.alpha = Mathf.MoveTowards(scrimFade.alpha, 1f, Time.unscaledDeltaTime * 8f);
-        if (activeModal != this || Keyboard.current?.escapeKey.wasPressedThisFrame != true)
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame != true)
+            return;
+        if (activeModal == null && inGame && gameObject.scene == SceneManager.GetActiveScene())
+        {
+            ShowSettings();
+            return;
+        }
+        if (activeModal != this)
             return;
         if (resolutionSelect != null && resolutionSelect.transform.Find("Dropdown List") != null)
             resolutionSelect.Hide();

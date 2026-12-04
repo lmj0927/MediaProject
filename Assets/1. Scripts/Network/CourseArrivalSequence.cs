@@ -1,5 +1,6 @@
 using Fusion;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>The Host parks the Transport and boards the real crew on one shared tick timeline.</summary>
 [RequireComponent(typeof(PlatformTilt))]
@@ -28,6 +29,9 @@ public sealed class CourseArrivalSequence : NetworkBehaviour
     private bool spawned, parked, despawned;
     private Vector3 foot, top, deckCenter, forward, right;
     private Vector3 rampScale;
+    private CinematicSkipPrompt skipPrompt;
+    private float holdTime;
+    private bool spaceReleased, skipRequested;
 
     internal Vector3 Foot => foot;
     internal Vector3 Top => top;
@@ -62,6 +66,26 @@ public sealed class CourseArrivalSequence : NetworkBehaviour
     }
 
     internal int FreeSlot() => System.Array.FindIndex(riders, p => p == null);
+
+    private void Update()
+    {
+        if (!spawned || despawned || !HasStateAuthority || !showTour || Complete || StartTick == 0) return;
+        if (skipPrompt == null) skipPrompt = new CinematicSkipPrompt(gameObject.scene);
+        bool available = !GameMenus.BlocksPlayerInput;
+        skipPrompt.SetVisible(available);
+        bool down = Keyboard.current?.spaceKey.isPressed == true;
+        if (!available || !down)
+        {
+            spaceReleased = available && !down;
+            holdTime = 0f;
+        }
+        else if (spaceReleased)
+        {
+            holdTime += Time.unscaledDeltaTime;
+            if (holdTime >= 1.2f) skipRequested = true;
+        }
+        skipPrompt.SetProgress(holdTime / 1.2f);
+    }
 
     internal void Board(Player rider, int slot)
     {
@@ -127,8 +151,17 @@ public sealed class CourseArrivalSequence : NetworkBehaviour
             }
             if (any) StartTick = Runner.Tick.Raw;
         }
-        if (Elapsed < Duration) return;
+        if (StartTick == 0 || (!skipRequested && Elapsed < Duration)) return;
+        if (skipRequested)
+        {
+            // Commit boarding on the same authoritative tick as the camera handoff.
+            for (int slot = 0; slot < riders.Length; slot++)
+                if (riders[slot] != null && riders[slot].Object.IsValid)
+                    riders[slot].FinishBoardingAt(PositionAt(slot, Duration, out _), forward);
+        }
         Complete = true;
+        skipPrompt?.Close();
+        skipPrompt = null;
         ReleaseWheel();
     }
 
@@ -149,6 +182,8 @@ public sealed class CourseArrivalSequence : NetworkBehaviour
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
         despawned = true;
+        skipPrompt?.Close();
+        skipPrompt = null;
         ReleaseWheel();
     }
 }

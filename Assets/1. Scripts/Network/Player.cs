@@ -146,6 +146,15 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
         boardingSlot = slot;
     }
 
+    internal void FinishBoardingAt(Vector3 position, Vector3 forward)
+    {
+        _cc.Teleport(position, Quaternion.LookRotation(forward));
+        _cc.Velocity = Vector3.zero;
+        GroundedNet = _cc.Grounded = true;
+        _carrier?.ResetAnchor();
+        _weightSource?.SetSimulatedPosition(position);
+    }
+
     private void Awake()
     {
         _cc = GetComponent<NetworkCharacterController>();
