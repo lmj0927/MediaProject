@@ -123,7 +123,7 @@ public class Sweeper : NetworkBehaviour
         if (!struckDuringContact && closing >= .5f)
         {
             float rebound = Mathf.Max(closing * (1f + restitution), minPush);
-            wheel.ApplyHammerStrike(n, rebound, c - n * slice, Mathf.Max(4f, lift), matchSpin);
+            wheel.ApplyRotatingHammerStrike(n, rebound, c - n * slice, lift, matchSpin);
             struckDuringContact = true;
         }
         rb.position += n * (slice + halfThickness - distance);

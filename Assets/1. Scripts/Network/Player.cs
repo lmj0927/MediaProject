@@ -57,6 +57,9 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
     [SerializeField] private float _launchMinAirTime = 0.15f;
 
     private NetworkCharacterController _cc;
+    private PropertyReader<NetworkBool> _rideReader;
+    private PropertyReader<NetworkId> _deckReader;
+    private PropertyReader<Vector3> _deckPositionReader;
     private CharacterController _unityCc;
     private Collider[] _colliders;
     private Animator _animator;
@@ -156,6 +159,11 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
 
     public override void Spawned()
     {
+        // Even the input owner's movement is simulated by the Host.
+        Object.ForceRemoteRenderTimeframe = !Object.HasStateAuthority;
+        _rideReader = GetPropertyReader<NetworkBool>(nameof(RidingPlatform));
+        _deckReader = GetPropertyReader<NetworkId>(nameof(PlatformObjectId));
+        _deckPositionReader = GetPropertyReader<Vector3>(nameof(PlatformLocalPosition));
         EnsureHoldPoint();
         _shownJumpCount = JumpCount;
         _shownThrowCount = ThrowCount;
@@ -610,21 +618,32 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
 
     private void ApplyPlatformRenderCorrection()
     {
-        if (!RidingPlatform || !PlatformObjectId.IsValid)
-            return;
+        var deckId = PlatformObjectId;
+        var local = PlatformLocalPosition;
+        if (!Object.HasStateAuthority && TryGetSnapshotsBuffers(out var from, out var to, out float alpha))
+        {
+            var (wasRiding, riding) = _rideReader.Read(from, to);
+            var (previousDeck, nextDeck) = _deckReader.Read(from, to);
+            // During boarding or dismount let the character controller render the world-space transition.
+            if (!wasRiding || !riding || previousDeck != nextDeck) return;
+            deckId = nextDeck;
+            var (a, b) = _deckPositionReader.Read(from, to);
+            local = (b - a).sqrMagnitude > 4f ? b : Vector3.Lerp(a, b, alpha);
+        }
+        else if (!RidingPlatform) return;
 
-        if (Runner == null || !Runner.TryFindObject(PlatformObjectId, out var platformObject))
+        if (!deckId.IsValid || !Runner.TryFindObject(deckId, out var platformObject))
             return;
 
         if (platformObject.TryGetComponent<PlatformTilt>(out var tilt))
         {
             tilt.GetRenderPose(out var platformPosition, out var platformRotation);
-            transform.position = platformPosition + platformRotation * PlatformLocalPosition;
+            transform.position = platformPosition + platformRotation * local;
             return;
         }
 
         var platform = platformObject.transform;
-        transform.position = platform.position + platform.rotation * PlatformLocalPosition;
+        transform.position = platform.position + platform.rotation * local;
     }
 
     /// <summary>잡혀 있을 때 홀더 HoldPoint로 시각 스냅 (NCC Render 보간 덮어쓰기).</summary>

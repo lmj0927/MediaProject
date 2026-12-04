@@ -290,7 +290,7 @@ public class GameCamera : MonoBehaviour
             float vy = 0.5f + local.y / (local.z * 2f * tanHalf);
             if (vx < screenMargin || vx > 1f - screenMargin || vy < screenMargin || vy > 1f - screenMargin) return false;
         }
-        if (keepWheelOnScreen && !followPlayer)
+        if (keepWheelOnScreen)
         {
             // 휠 아래쪽 반구에서 화면 아래로 가장 튀어나오는 점들
             float r = platform.SphereRadius;
