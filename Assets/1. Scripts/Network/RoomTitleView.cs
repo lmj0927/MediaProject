@@ -110,7 +110,7 @@ public sealed class RoomTitleView : MonoBehaviour
         _status.text = "Photon에 연결하는 중...";
 #if UNITY_EDITOR
         string lobbyPath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.LobbySceneGuid);
-        string gamePath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.GameSceneGuid);
+        string gamePath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.NatureSceneGuid);
 #else
         string lobbyPath = _buildLobbyPath;
         string gamePath = _buildGamePath;
@@ -160,7 +160,7 @@ internal sealed class RoomSceneBuildProcessor : UnityEditor.Build.IProcessSceneW
         foreach (var title in root.GetComponentsInChildren<RoomTitleView>(true))
         {
             string lobbyPath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.LobbySceneGuid);
-            string gamePath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.GameSceneGuid);
+            string gamePath = UnityEditor.AssetDatabase.GUIDToAssetPath(RoomSession.NatureSceneGuid);
             // Track the paths so a rename invalidates the processed title scene.
             if (!string.IsNullOrEmpty(lobbyPath))
                 UnityEditor.Build.BuildPipelineContext.DependOnPath(lobbyPath);

@@ -110,13 +110,11 @@ public class GameHud : MonoBehaviour
         if (Time.unscaledTime >= nextSearch) Search();
 
         var cam = viewCamera != null ? viewCamera : Camera.main;
-        bool active = platform != null && wheel != null && cam != null;
+        bool cinematic = cam != null && cam.TryGetComponent<CourseCinematicCamera>(out var sequence) && sequence.Showing;
+        playerPin.Update(cam, cinematic ? null : System.Array.Find(players, p => Alive(p) && p.Object.HasInputAuthority));
+        bool active = !cinematic && platform != null && wheel != null && cam != null;
         if (root.gameObject.activeSelf != active) root.gameObject.SetActive(active);
-        if (!active)
-        {
-            playerPin.Update(null, null);
-            return;
-        }
+        if (!active) return;
 
         viewForward = cam.transform.forward;
         viewForward.y = 0f;
@@ -134,7 +132,6 @@ public class GameHud : MonoBehaviour
         if (useDisc) UpdateDisc(); else UpdateTravel();
         UpdateCourse(Time.deltaTime);
         UpdateTeam();
-        playerPin.Update(cam, sortedPlayers.Count > 0 && sortedPlayers[0].Object.HasInputAuthority ? sortedPlayers[0] : null);
         UpdateEdgeArrows(cam);
     }
 
@@ -372,7 +369,9 @@ public class GameHud : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
-        root = go.GetComponent<RectTransform>();
+        var canvasRect = go.GetComponent<RectTransform>();
+        root = GameUi.Child("Transport HUD", canvasRect, Vector2.zero, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        GameUi.Fill(root, Vector2.zero, Vector2.zero);
 
         disc = Create<BalanceDiscGraphic>("Balance Disc", Vector2.zero, Vector2.zero, new Vector2(margin, margin), new Vector2(discSize, discSize));
 
@@ -390,7 +389,7 @@ public class GameHud : MonoBehaviour
         compass = Create<CompassGraphic>("Next Target", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -topMargin - 64f), new Vector2(86f, 86f));
         distanceText = CreateText("Next Distance", root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -topMargin - 154f), new Vector2(240f, 40f), 30f, TextAlignmentOptions.Center);
 
-        playerPin = new LocalPlayerPin(root);
+        playerPin = new LocalPlayerPin(canvasRect);
     }
 
     private (ChipGraphic, TextMeshProUGUI, TextMeshProUGUI) CreateChip(int index)

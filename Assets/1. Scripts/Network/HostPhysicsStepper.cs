@@ -108,6 +108,7 @@ public sealed class ObstacleMotionRegistry
         private readonly OscillatePosition position;
         private readonly OscillateRotation rotation;
         private readonly RotationScript spin;
+        private readonly RotatingHammer hammer;
         private readonly Vector3 startPosition;
         private readonly Quaternion startRotation;
         private readonly bool hasSceneOrigin;
@@ -125,6 +126,7 @@ public sealed class ObstacleMotionRegistry
             this.position = position;
             this.rotation = rotation;
             this.spin = spin;
+            hammer = target.GetComponent<RotatingHammer>();
             hasSceneOrigin = target.TryGetComponent(out NetworkObstacleOrigin origin);
             rideableSpin = hasSceneOrigin && origin.RideableSpin;
             var pose = hasSceneOrigin ? origin.InitialPose : new Pose(target.position, target.rotation);
@@ -171,7 +173,7 @@ public sealed class ObstacleMotionRegistry
                 spinDegrees = spin.rotationSpeed * dt;
             }
             if (colliders.Length > 0) contacts.Move(target, nextPosition, nextRotation, colliders, radius, spinAxis, spinDegrees,
-                spinEnabled ? rideableSpin : rotationEnabled, dt);
+                spinEnabled ? rideableSpin : rotationEnabled, dt, hammer);
             else target.SetPositionAndRotation(nextPosition, nextRotation * Quaternion.AngleAxis(spinDegrees, spinAxis));
             elapsed += dt;
         }

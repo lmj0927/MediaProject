@@ -158,7 +158,9 @@ public class SphereDriver : NetworkBehaviour, IAfterTick
         if (knockbackTimer > 0f)
         {
             knockbackTimer -= dt;
-            DampKnockback(dt);
+            // Let a launching wheel follow its arc; resume traction on landing.
+            if (IsGrounded && body.linearVelocity.y <= 0f)
+                DampKnockback(dt);
         }
 
         if (platform == null) return;
@@ -328,20 +330,30 @@ public class SphereDriver : NetworkBehaviour, IAfterTick
     /// 장애물 충격으로 속도를 바로 바꾸고 회전을 새 진행 방향에 맞춤. Host SA에서만.
     /// 강한 충격의 감쇠 구간은 첫 타격부터 시작하고, 구간 안의 추가 타격으로 연장하지 않음.
     /// </summary>
-    public void ApplyKnockback(Vector3 velocityChange, bool applyDamping = true)
+    public void ApplyKnockback(Vector3 velocityChange, bool applyDamping = true, bool matchSpin = true)
     {
         if (Object != null && Object.IsValid && !Object.HasStateAuthority)
             return;
 
         body.linearVelocity += velocityChange;
 
-        Vector3 horizontal = body.linearVelocity;
-        horizontal.y = 0f;
-        Vector3 yaw = Vector3.Project(body.angularVelocity, Vector3.up);
-        body.angularVelocity = Vector3.Cross(Vector3.up, horizontal) / Radius + yaw;
+        if (matchSpin)
+        {
+            Vector3 horizontal = body.linearVelocity;
+            horizontal.y = 0f;
+            Vector3 yaw = Vector3.Project(body.angularVelocity, Vector3.up);
+            body.angularVelocity = Vector3.Cross(Vector3.up, horizontal) / Radius + yaw;
+        }
 
         if (applyDamping && knockbackTimer <= 0f)
             knockbackTimer = config.knockbackRecoverTime;
+    }
+
+    internal void ApplyHammerStrike(Vector3 outward, float rebound, Vector3 point, float lift = 4f, bool matchSpin = true)
+    {
+        float speed = Mathf.Max(16f, rebound + 6f);
+        ApplyKnockback(outward * speed + Vector3.up * Mathf.Max(0f, lift - body.linearVelocity.y), matchSpin: matchSpin);
+        ReportImpactSound(point, speed, hammer: true);
     }
 
     /// <summary>

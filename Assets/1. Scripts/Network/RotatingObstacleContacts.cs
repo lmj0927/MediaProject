@@ -17,7 +17,8 @@ internal sealed class RotatingObstacleContacts
     }
 
     public void Move(Transform target, Vector3 position, Quaternion rotation, Collider[] colliders, float radius,
-        Vector3 spinAxis = default, float spinDegrees = 0f, bool carrySupport = false, float deltaTime = 0f)
+        Vector3 spinAxis = default, float spinDegrees = 0f, bool carrySupport = false, float deltaTime = 0f,
+        RotatingHammer hammer = null)
     {
         Vector3 fromPosition = target.position;
         Quaternion fromRotation = target.rotation;
@@ -32,6 +33,7 @@ internal sealed class RotatingObstacleContacts
         foreach (var transport in transports)
         {
             transport.RotationKick = Vector3.zero;
+            transport.TouchingHammerSide = false;
             if (transport.Near(position, radius + travel)) {
                 spacing = Mathf.Min(spacing, transport.Spacing);
                 if (carrySupport && transport.TrySupportPoint(colliders, out var point)) riders.Add((transport, point));
@@ -51,17 +53,31 @@ internal sealed class RotatingObstacleContacts
                 rider.transport.Sphere.OffsetObstacleSupport(after - before);
             }
             target.SetPositionAndRotation(nextPosition, pose);
-            Resolve(target.position, radius, colliders, true, angularVelocity);
+            Resolve(target.position, radius, colliders, true, angularVelocity, hammer != null);
         }
 
+        bool touchingHammer = false;
         foreach (var transport in transports)
-            if (transport.RotationKick != Vector3.zero) transport.Sphere.ApplyKnockback(transport.RotationKick, applyDamping: false);
+        {
+            touchingHammer |= transport.TouchingHammerSide;
+            Vector3 kick = transport.RotationKick;
+            if (kick == Vector3.zero) continue;
+            if (hammer == null)
+                transport.Sphere.ApplyKnockback(kick, applyDamping: false);
+            else if (!hammer.StruckDuringContact)
+            {
+                transport.Sphere.ApplyHammerStrike(kick.normalized, kick.magnitude, transport.HammerPoint);
+                hammer.StruckDuringContact = true;
+            }
+        }
+        if (hammer != null && !touchingHammer) hammer.StruckDuringContact = false;
     }
 
-    public void Resolve(Vector3 position, float radius, Collider[] colliders, bool stepTarget, Vector3 angularVelocity = default)
+    public void Resolve(Vector3 position, float radius, Collider[] colliders, bool stepTarget, Vector3 angularVelocity = default,
+        bool hammer = false)
     {
         foreach (var transport in transports)
-            if (transport.Near(position, radius)) transport.Resolve(colliders, stepTarget, position, angularVelocity);
+            if (transport.Near(position, radius)) transport.Resolve(colliders, stepTarget, position, angularVelocity, hammer);
     }
 
     private sealed class Transport
@@ -69,6 +85,8 @@ internal sealed class RotatingObstacleContacts
         public readonly SphereDriver Sphere;
         public readonly float Spacing;
         public Vector3 RotationKick;
+        public bool TouchingHammerSide;
+        public Vector3 HammerPoint;
         private const float RotationKickScale = 0.2f;
         private const float MaxRotationKick = 1.5f;
         private readonly Rigidbody body;
@@ -125,7 +143,7 @@ internal sealed class RotatingObstacleContacts
             return found;
         }
 
-        public void Resolve(Collider[] obstacles, bool stepTarget, Vector3 pivot, Vector3 angularVelocity)
+        public void Resolve(Collider[] obstacles, bool stepTarget, Vector3 pivot, Vector3 angularVelocity, bool hammer)
         {
             for (int pass = 0; pass < 8; pass++)
             {
@@ -142,7 +160,7 @@ internal sealed class RotatingObstacleContacts
                         shape.Pose(platform, stepTarget, out var position, out var rotation);
                         if (!Physics.ComputePenetration(c, position, rotation, obstacle,
                             obstacle.transform.position, obstacle.transform.rotation, out var direction, out float distance) || distance <= 0f) continue;
-                        if (angularVelocity != Vector3.zero) RecordRotationKick(position, direction, pivot, angularVelocity);
+                        if (angularVelocity != Vector3.zero) RecordRotationKick(position, direction, pivot, angularVelocity, hammer);
                         Sphere.ResolveObstacleContact(direction, distance);
                         ResolveSupports(obstacles);
                         changed = true;
@@ -152,13 +170,25 @@ internal sealed class RotatingObstacleContacts
             }
         }
 
-        private void RecordRotationKick(Vector3 position, Vector3 direction, Vector3 pivot, Vector3 angularVelocity)
+        private void RecordRotationKick(Vector3 position, Vector3 direction, Vector3 pivot, Vector3 angularVelocity, bool hammer)
         {
+            if (hammer && Mathf.Abs(direction.y) > .7f) return;
             direction.y = 0f;
             if (direction.sqrMagnitude < 0.01f) return;
             direction.Normalize();
 
             float surfaceSpeed = Vector3.Dot(Vector3.Cross(angularVelocity, position - pivot), direction);
+            if (hammer)
+            {
+                TouchingHammerSide = true;
+                float closing = surfaceSpeed - Vector3.Dot(body.linearVelocity, direction);
+                if (closing >= .5f && closing * 1.3f > RotationKick.magnitude)
+                {
+                    RotationKick = direction * (closing * 1.3f);
+                    HammerPoint = position;
+                }
+                return;
+            }
             float outwardSpeed = Mathf.Max(0f, Vector3.Dot(body.linearVelocity, direction));
             float kick = Mathf.Min(MaxRotationKick, (surfaceSpeed - outwardSpeed) * RotationKickScale);
             // 여러 콜라이더와 중간 자세가 닿아도 한 기믹당 가장 강한 접촉만 적용한다.

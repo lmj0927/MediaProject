@@ -19,6 +19,7 @@ public sealed class RoomSession : MonoBehaviour, INetworkRunnerCallbacks
 #if UNITY_EDITOR
     internal const string LobbySceneGuid = "04cd708f433b67147961eacafa6fbcfd";
     internal const string GameSceneGuid = "4a57e204d4710e14fb598aeb08b0c2d3";
+    internal const string NatureSceneGuid = "7f3d786bed2f12148b5028b39ee3f4ed";
 #endif
 
     private NetworkRunner _runner;
@@ -241,7 +242,7 @@ public sealed class RoomSession : MonoBehaviour, INetworkRunnerCallbacks
     public void OnSceneLoadDone(NetworkRunner runner)
     {
         // Attach on the next Update, outside Fusion's callback iteration.
-        _attachGameplay = SceneManager.GetActiveScene().buildIndex == _gameSceneIndex;
+        _attachGameplay = true;
     }
 
     public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)

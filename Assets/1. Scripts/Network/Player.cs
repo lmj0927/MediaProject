@@ -56,9 +56,6 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
     [Tooltip("날아간 직후 이 시간(초) 동안은 착지로 보지 않음. 발사 틱에 바로 착지 판정되는 것을 막음.")]
     [SerializeField] private float _launchMinAirTime = 0.15f;
 
-    [Tooltip("자기 캐릭터 화면에서만 표시할 이름표")]
-    [SerializeField] private GameObject _nameTag;
-
     private NetworkCharacterController _cc;
     private CharacterController _unityCc;
     private Collider[] _colliders;
@@ -136,7 +133,15 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
     public Transform HoldPoint => _holdPoint;
     public bool CanBeHeld => !IsHeldNet;
     public bool IsHolding => HeldObjectId.IsValid;
-    internal Transform NameTagAnchor => _nameTag != null ? _nameTag.transform : null;
+
+    private CourseArrivalSequence boarding;
+    private int boardingSlot;
+
+    internal void BeginBoarding(CourseArrivalSequence arrival, int slot)
+    {
+        boarding = arrival;
+        boardingSlot = slot;
+    }
 
     private void Awake()
     {
@@ -160,7 +165,6 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
         _wasGrounded = GroundedNet;
         _wasHolding = IsHolding;
         SyncHeldControllerAndCollision();
-        SetNameTagSuppressed(false);
         IgnoreObstacleCollisions();
     }
 
@@ -193,18 +197,6 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
     /// </summary>
     private bool IsStandingOnDeck => _carrier != null && _carrier.IsStandingOnDeck;
 
-    /// <summary>
-    /// 로컬 이름표는 Input Authority를 가진 플레이어에게만 보여 준다.
-    /// 로비와 인게임에서 핀을 표시하는 동안 기존 이름표는 숨긴다.
-    /// </summary>
-    internal void SetNameTagSuppressed(bool suppressed)
-    {
-        if (_nameTag == null)
-            return;
-
-        _nameTag.SetActive(!suppressed && Object != null && Object.IsValid && Object.HasInputAuthority);
-    }
-
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
         ClearHolderCollisionIgnore();
@@ -218,6 +210,28 @@ public class Player : NetworkBehaviour, IHoldable, ILaunchable
         // 공유 휠 carry/판 포즈가 피어마다 달라 예측이 어긋나면 앞으로 갔다 뒤로 튕김.
         if (!Object.HasStateAuthority)
             return;
+
+        if (boarding != null)
+        {
+            if (GetInput(out NetworkInputData input)) _previousButtons = input.buttons;
+            if (boarding.IsPresenting)
+            {
+                var position = boarding.PositionAt(boardingSlot, boarding.Elapsed, out bool airborne);
+                _cc.Velocity = (position - transform.position) * Runner.TickRate;
+                Vector3 stride = Vector3.ProjectOnPlane(_cc.Velocity, Vector3.up);
+                if (stride.sqrMagnitude > .01f)
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(stride), 240f * Runner.DeltaTime);
+                transform.position = position;
+                if (airborne && GroundedNet) JumpCount++;
+                GroundedNet = _cc.Grounded = !airborne;
+                return;
+            }
+            _cc.Velocity = Vector3.zero;
+            _carrier?.ResetAnchor();
+            _weightSource?.SetSimulatedPosition(transform.position);
+            boarding = null;
+            return;
+        }
 
         UpdateStampWeight();
 

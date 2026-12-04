@@ -13,6 +13,7 @@ internal sealed class TransportRecovery
     };
 
     private readonly PlatformTilt _deck;
+    private readonly CourseArrivalSequence _arrival;
     private readonly SphereDriver _wheel;
     private readonly Rigidbody _wheelBody;
     private readonly SphereCollider _wheelCollider;
@@ -27,6 +28,7 @@ internal sealed class TransportRecovery
         Transform[] checkpoints, Dictionary<PlayerRef, NetworkObject> avatars)
     {
         _deck = deck;
+        _arrival = deck.GetComponent<CourseArrivalSequence>();
         _wheel = deck.Sphere.GetComponent<SphereDriver>();
         _wheelBody = _wheel.GetComponent<Rigidbody>();
         _wheelCollider = _wheel.GetComponent<SphereCollider>();
@@ -68,6 +70,7 @@ internal sealed class TransportRecovery
 
     public void Step()
     {
+        if (_arrival != null && _arrival.IsPresenting) return;
         if (_wheel == null || _wheel.Object == null || !_wheel.Object.IsValid || !_wheel.Object.HasStateAuthority ||
             _deck == null || _deck.Object == null || !_deck.Object.IsValid || !_deck.Object.HasStateAuthority)
             return;
