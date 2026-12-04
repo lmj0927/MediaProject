@@ -218,7 +218,8 @@ public class Hammer : NetworkBehaviour, IAfterTick
             if (approach > -0.5f)
                 continue;
 
-            sphere.ApplyHammerStrike(normal, -(1f + _restitution) * approach, onSegment);
+            float rebound = -(1f + _restitution) * approach;
+            sphere.ApplyHammerStrike(normal, Mathf.Max(16f, rebound + 6f), onSegment);
             return true;
         }
         return false;

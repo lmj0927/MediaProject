@@ -114,6 +114,7 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
 
     /// <summary>Host가 계산한 기울기. 클라는 이 값으로 판을 붙인다.</summary>
     [Networked] private Quaternion NetTilt { get; set; }
+    private PropertyReader<Quaternion> tiltReader;
 
     /// <summary>
     /// 시각 모델에만 축과 위치 보정을 적용함.
@@ -340,6 +341,7 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
 
     public override void Spawned()
     {
+        tiltReader = GetPropertyReader<Quaternion>(nameof(NetTilt));
         if (Object.HasStateAuthority)
             NetTilt = currentTilt;
         else
@@ -411,12 +413,18 @@ public class PlatformTilt : NetworkBehaviour, IAfterTick
         // Host 루트는 물리 틱 포즈 유지 (시각은 LateUpdate에서 modelRoot만)
         if (Object.HasStateAuthority || sphere == null) return;
 
-        // 클라이언트에서도 HUD가 읽는 기울기 값을 최신으로 맞춤
+        // Sample tilt on the same remote timeline as the wheel and its riders.
         currentTilt = NetTilt;
+        if (TryGetSnapshotsBuffers(out var from, out var to, out float alpha))
+        {
+            var (a, b) = tiltReader.Read(from, to);
+            if (Quaternion.Dot(a, a) > .5f && Quaternion.Dot(b, b) > .5f)
+                currentTilt = Quaternion.Slerp(a, b, alpha);
+        }
 
         // Client: 구체 NetworkTransform 보간에 맞춰 매 프레임 붙임
-        Vector3 pos = sphere.position + NetTilt * Vector3.up * HeightOffset;
-        transform.SetPositionAndRotation(pos, NetTilt);
+        Vector3 pos = sphere.position + currentTilt * Vector3.up * HeightOffset;
+        transform.SetPositionAndRotation(pos, currentTilt);
     }
 
     private void LateUpdate()

@@ -66,7 +66,7 @@ internal sealed class RotatingObstacleContacts
                 transport.Sphere.ApplyKnockback(kick, applyDamping: false);
             else if (!hammer.StruckDuringContact)
             {
-                transport.Sphere.ApplyHammerStrike(kick.normalized, kick.magnitude, transport.HammerPoint);
+                transport.Sphere.ApplyRotatingHammerStrike(kick.normalized, kick.magnitude, transport.HammerPoint);
                 hammer.StruckDuringContact = true;
             }
         }

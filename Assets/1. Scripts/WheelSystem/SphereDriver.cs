@@ -349,11 +349,15 @@ public class SphereDriver : NetworkBehaviour, IAfterTick
             knockbackTimer = config.knockbackRecoverTime;
     }
 
-    internal void ApplyHammerStrike(Vector3 outward, float rebound, Vector3 point, float lift = 4f, bool matchSpin = true)
+    internal void ApplyHammerStrike(Vector3 outward, float speed, Vector3 point, float lift = 4f, bool matchSpin = true)
     {
-        float speed = Mathf.Max(16f, rebound + 6f);
         ApplyKnockback(outward * speed + Vector3.up * Mathf.Max(0f, lift - body.linearVelocity.y), matchSpin: matchSpin);
         ReportImpactSound(point, speed, hammer: true);
+    }
+
+    internal void ApplyRotatingHammerStrike(Vector3 outward, float rebound, Vector3 point, float lift = 1f, bool matchSpin = true)
+    {
+        ApplyHammerStrike(outward, Mathf.Min(rebound * 0.5f, 6f), point, Mathf.Min(lift, 1f), matchSpin);
     }
 
     /// <summary>
