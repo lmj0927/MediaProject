@@ -46270,8 +46270,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1937734119211819966, guid: 8b280bb39d863a3449848c0b9065910b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 932507801}
   m_SourcePrefab: {fileID: 100100000, guid: 8b280bb39d863a3449848c0b9065910b, type: 3}
+--- !u!1 &932507800 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1937734119211819966, guid: 8b280bb39d863a3449848c0b9065910b, type: 3}
+  m_PrefabInstance: {fileID: 932507799}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &932507801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932507800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8adcadc5224dd49a93fac01b6ea77e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameMenus
+  mixer: {fileID: 24100000, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
+  inGame: 1
 --- !u!1 &933305966
 GameObject:
   m_ObjectHideFlags: 0
