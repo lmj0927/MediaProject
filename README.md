@@ -4,6 +4,14 @@
 
 `Unity 6 (6000.3.23f1)` · `Photon Fusion 2` · `URP` · `Windows PC`
 
+## 게임플레이 트레일러
+
+[![네 명이 한 판에! 네 캐릭터가 모노휠을 함께 조종하는 트레일러](docs/images/roll-with-us-trailer.jpg)][trailer]
+
+[▶ 4인 협동 트레일러 보기 · 2분 · 1080p][trailer]
+
+[trailer]: docs/media/Roll_With_Us_Crew_Action_Trailer_1080p.mp4?raw=true
+
 ## 게임 소개
 
 최대 네 명이 한 판 위에 올라 각자의 캐릭터를 움직입니다. 사람들이 앞으로 모이면 모노휠이 가속하고, 뒤로 이동하면 제동을 걸 수 있습니다. 굽이에서는 일부가 회전할 쪽으로, 나머지가 뒤쪽으로 옮겨 속도와 방향을 함께 맞춥니다. 점프와 내려찍기로 하중을 바꾸거나 동료를 잡아 판의 다른 쪽으로 던질 수도 있습니다.
