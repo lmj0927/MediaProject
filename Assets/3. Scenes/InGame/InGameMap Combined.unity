@@ -42461,58 +42461,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1363182099223273280, guid: c470386fda4def0478442d319d3a316e, type: 3}
   m_PrefabInstance: {fileID: 841184244}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &843496583
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 843496585}
-  - component: {fileID: 843496584}
-  m_Layer: 0
-  m_Name: Scene Outline
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &843496584
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843496583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f84f8f7b6f73296499e0f72d9708b236, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneOutline
-  shader: {fileID: 4800000, guid: 06c0b1671520e164798a5a7deb2bc96d, type: 3}
-  strength: 0.8
-  thickness: 2
-  depthThreshold: 0.06
-  normalThreshold: 0.35
-  lineDarkness: 0.35
-  fadeStart: 150
-  fadeEnd: 600
---- !u!4 &843496585
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 843496583}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &849243605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -119854,6 +119802,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146474758}
   m_Mesh: {fileID: 1271309554}
+--- !u!1001 &7124569692972242751
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5724875607065839862, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8905621353269360837, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
+      propertyPath: m_Name
+      value: Scene Outline
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 59f3cdab415fca34b853b73ea5ed1211, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -119863,7 +119868,7 @@ SceneRoots:
   - {fileID: 1312420577}
   - {fileID: 210504143}
   - {fileID: 1003020035}
-  - {fileID: 843496585}
+  - {fileID: 7124569692972242751}
   - {fileID: 2051227634}
   - {fileID: 932507799}
   - {fileID: 85521484}
