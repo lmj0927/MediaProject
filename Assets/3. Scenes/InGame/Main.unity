@@ -629,7 +629,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 105275666}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.26509854, y: -0.80633336, z: 0.37340057, w: 0.37432775}
+  m_LocalRotation: {x: -0.19593166, y: -0.61524373, z: 0.66588634, w: 0.37373957}
   m_LocalPosition: {x: 3.445894e-10, y: 0.0013957453, z: -5.5762944e-10}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_ConstrainProportionsScale: 0
@@ -951,7 +951,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180737563}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.98111665, y: 0.15513197, z: 0.09191308, w: 0.06997277}
+  m_LocalRotation: {x: 0.741849, y: 0.29393074, z: 0.14118315, w: 0.58594537}
   m_LocalPosition: {x: 0.00070415146, y: -0.00035207497, z: -0.000033372133}
   m_LocalScale: {x: 0.99999756, y: 0.9999996, z: 0.9999995}
   m_ConstrainProportionsScale: 0
@@ -1110,7 +1110,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 188393491}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.4646312, y: 0.01137434, z: 0.085961804, w: 0.88124865}
+  m_LocalRotation: {x: -0.17102183, y: 0.1066453, z: 0.16218403, w: 0.96595794}
   m_LocalPosition: {x: 1.1408691e-10, y: 0.0015240476, z: 3.7252895e-11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2621,7 +2621,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 471842446}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.20622775, y: 0.0036555752, z: -0.2865054, w: 0.9356129}
+  m_LocalRotation: {x: 0.2582177, y: -0.060321447, z: 0.06801703, w: 0.9617998}
   m_LocalPosition: {x: 3.1664982e-10, y: 0.0014472227, z: 1.7927965e-10}
   m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3375,7 +3375,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 575645308}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.33184934, y: -0.05544167, z: 0.0671181, w: 0.93930686}
+  m_LocalRotation: {x: 0.34462708, y: -0.0225717, z: 0.03793894, w: 0.93770117}
   m_LocalPosition: {x: 2.6077043e-10, y: 0.0012899112, z: 1.5832487e-10}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -3822,7 +3822,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 595698281}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.4646312, y: 0.01137434, z: 0.085961804, w: 0.88124865}
+  m_LocalRotation: {x: -0.17102176, y: 0.10664466, z: 0.16218466, w: 0.96595794}
   m_LocalPosition: {x: 1.1408691e-10, y: 0.0015240476, z: 3.7252895e-11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3854,7 +3854,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659854591}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3079937, y: 0.036144197, z: -0.089223914, w: 0.9465054}
+  m_LocalRotation: {x: 0.16344121, y: -0.062115528, z: 0.076037675, w: 0.98165524}
   m_LocalPosition: {x: -3.72529e-10, y: 0.0014322345, z: -4.656613e-12}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4078,7 +4078,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 735647698}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3079937, y: 0.036144197, z: -0.089223914, w: 0.9465054}
+  m_LocalRotation: {x: 0.29712382, y: -0.08045599, z: 0.038990814, w: 0.9506441}
   m_LocalPosition: {x: -3.72529e-10, y: 0.0014322345, z: -4.656613e-12}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4491,7 +4491,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 795591265}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.33501673, y: 0.094083875, z: -0.16481256, w: 0.92290246}
+  m_LocalRotation: {x: 0.54064864, y: 0.10210409, z: -0.33208936, w: 0.76615316}
   m_LocalPosition: {x: 1.4901148e-10, y: 0.0014960944, z: -3.7252895e-11}
   m_LocalScale: {x: 1.0000001, y: 0.99999994, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5161,6 +5161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 921162390}
   - component: {fileID: 921162392}
+  - component: {fileID: 921162393}
   m_Layer: 0
   m_Name: Blue Display
   m_TagString: Untagged
@@ -5176,9 +5177,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921162389}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9953962, z: -0, w: -0.09584573}
-  m_LocalPosition: {x: 4.77, y: 0.058, z: -0.64}
-  m_LocalScale: {x: 1.404693, y: 1.404693, z: 1.404693}
+  m_LocalRotation: {x: -0, y: 0.9702957, z: -0, w: -0.24192187}
+  m_LocalPosition: {x: 4.5456033, y: 0.70707643, z: 0.7398063}
+  m_LocalScale: {x: 1.798007, y: 1.798007, z: 1.798007}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 789599705}
@@ -5194,7 +5195,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921162389}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: 37a4ba5b13dd8cf44bdc831268828dbc, type: 3}
   m_Controller: {fileID: 9100000, guid: 20e333d0c1cc1104bb88bff811295c24, type: 2}
   m_CullingMode: 0
@@ -5208,6 +5209,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &921162393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921162389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6dcdc5da1bbc74c8bc13331738028f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SeatedConversation
+  head: {fileID: 1768662859}
+  forearm: {fileID: 575645309}
+  speaksSecond: 1
 --- !u!1001 &926806853
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6140,7 +6156,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1106207858}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.96711576, y: -0.1755087, z: -0.16530561, w: 0.08098083}
+  m_LocalRotation: {x: 0.7259381, y: -0.23604937, z: -0.21487176, w: 0.60920006}
   m_LocalPosition: {x: -0.00070225564, y: -0.00035140733, z: -0.00001932234}
   m_LocalScale: {x: 1.0000008, y: 1.0000001, z: 1.0000001}
   m_ConstrainProportionsScale: 0
@@ -6204,7 +6220,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1127572984}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.46803024, y: 0.06480513, z: -0.18280257, w: 0.8621666}
+  m_LocalRotation: {x: -0.17449127, y: 0.0062272088, z: -0.19301124, w: 0.9655364}
   m_LocalPosition: {x: 1.1641561e-11, y: 0.0014484883, z: 0}
   m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -6507,7 +6523,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1135435367}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.20431526, y: 0.03276184, z: 0.27131492, w: 0.93998414}
+  m_LocalRotation: {x: 0.17891471, y: 0.060412798, z: -0.11600597, w: 0.975132}
   m_LocalPosition: {x: 2.8871e-10, y: 0.0014377603, z: 5.5180865e-10}
   m_LocalScale: {x: 0.9999999, y: 0.9999998, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7235,6 +7251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1221833998}
   - component: {fileID: 1221834000}
+  - component: {fileID: 1221834001}
   m_Layer: 0
   m_Name: Yellow Display
   m_TagString: Untagged
@@ -7250,9 +7267,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221833997}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9862856, z: -0, w: 0.16504757}
-  m_LocalPosition: {x: 2.55, y: 0.058, z: -0.9}
-  m_LocalScale: {x: 1.2902228, y: 1.2902228, z: 1.2902228}
+  m_LocalRotation: {x: -0, y: 0.9702957, z: -0, w: 0.2419219}
+  m_LocalPosition: {x: 2.8677962, y: 0.7668835, z: 0.6944399}
+  m_LocalScale: {x: 1.6514851, y: 1.6514851, z: 1.6514851}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 845339550}
@@ -7268,7 +7285,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221833997}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: 37a4ba5b13dd8cf44bdc831268828dbc, type: 3}
   m_Controller: {fileID: 9100000, guid: 20e333d0c1cc1104bb88bff811295c24, type: 2}
   m_CullingMode: 0
@@ -7282,6 +7299,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1221834001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221833997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6dcdc5da1bbc74c8bc13331738028f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SeatedConversation
+  head: {fileID: 1677762086}
+  forearm: {fileID: 735647699}
+  speaksSecond: 0
 --- !u!1 &1243708539
 GameObject:
   m_ObjectHideFlags: 0
@@ -7429,7 +7461,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1253083052}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.34054744, y: 0.811918, z: -0.31582335, w: 0.35365567}
+  m_LocalRotation: {x: -0.2986481, y: 0.6139924, z: -0.6495524, w: 0.33452097}
   m_LocalPosition: {x: -1.757872e-10, y: 0.0014504232, z: -2.2642782e-10}
   m_LocalScale: {x: 0.9999999, y: 0.9999998, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -7461,7 +7493,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1253379576}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.46803024, y: 0.06480513, z: -0.18280257, w: 0.8621666}
+  m_LocalRotation: {x: -0.17449145, y: 0.006227321, z: -0.19301154, w: 0.9655364}
   m_LocalPosition: {x: 1.1641561e-11, y: 0.0014484883, z: 0}
   m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -8163,7 +8195,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1339066438}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.33501673, y: 0.094083875, z: -0.16481256, w: 0.92290246}
+  m_LocalRotation: {x: 0.5406486, y: 0.10210462, z: -0.3320896, w: 0.7661529}
   m_LocalPosition: {x: 1.4901148e-10, y: 0.0014960944, z: -3.7252895e-11}
   m_LocalScale: {x: 1.0000001, y: 0.99999994, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8260,7 +8292,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1380289762}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.26509854, y: -0.80633336, z: 0.37340057, w: 0.37432775}
+  m_LocalRotation: {x: -0.16134849, y: -0.57612, z: 0.70062613, w: 0.3888129}
   m_LocalPosition: {x: 3.445894e-10, y: 0.0013957453, z: -5.5762944e-10}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8425,7 +8457,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1405488815}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.20622775, y: 0.0036555752, z: -0.2865054, w: 0.9356129}
+  m_LocalRotation: {x: 0.16064453, y: -0.030373486, z: 0.06793367, w: 0.9842031}
   m_LocalPosition: {x: 3.1664982e-10, y: 0.0014472227, z: 1.7927965e-10}
   m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8882,7 +8914,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454597019}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.34151876, y: -0.14043243, z: 0.17004478, w: 0.9136347}
+  m_LocalRotation: {x: 0.5610753, y: -0.12359752, z: 0.2962752, w: 0.76298046}
   m_LocalPosition: {x: 1.1175898e-10, y: 0.0015418895, z: 3.725292e-11}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8914,7 +8946,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1464244211}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.33184934, y: -0.05544167, z: 0.0671181, w: 0.93930686}
+  m_LocalRotation: {x: 0.22126427, y: -0.05031129, z: 0.008658385, w: 0.9738767}
   m_LocalPosition: {x: 2.6077043e-10, y: 0.0012899112, z: 1.5832487e-10}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -9623,7 +9655,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606871595}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.96711576, y: -0.1755087, z: -0.16530561, w: 0.08098083}
+  m_LocalRotation: {x: 0.72593814, y: -0.2360494, z: -0.21487208, w: 0.6092}
   m_LocalPosition: {x: -0.00070225564, y: -0.00035140733, z: -0.00001932234}
   m_LocalScale: {x: 1.0000008, y: 1.0000001, z: 1.0000001}
   m_ConstrainProportionsScale: 0
@@ -10019,7 +10051,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1677762085}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.049867466, y: 0.05835499, z: 0.02862446, w: 0.99663866}
+  m_LocalRotation: {x: 0.049272373, y: -0.0637373, z: 0.027759006, w: 0.99636304}
   m_LocalPosition: {x: 1.5133996e-11, y: 0.0006820856, z: 3.7252906e-11}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10318,7 +10350,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1763177366}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.20431526, y: 0.03276184, z: 0.27131492, w: 0.93998414}
+  m_LocalRotation: {x: 0.299926, y: 0.09084108, z: -0.13116613, w: 0.94052523}
   m_LocalPosition: {x: 2.8871e-10, y: 0.0014377603, z: 5.5180865e-10}
   m_LocalScale: {x: 0.9999999, y: 0.9999998, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10350,7 +10382,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768662858}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.049867466, y: 0.05835499, z: 0.02862446, w: 0.99663866}
+  m_LocalRotation: {x: 0.049719088, y: 0.1795773, z: 0.029063197, w: 0.9820567}
   m_LocalPosition: {x: 1.5133996e-11, y: 0.0006820856, z: 3.7252906e-11}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10908,7 +10940,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1840297373}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.34054744, y: 0.811918, z: -0.31582335, w: 0.35365567}
+  m_LocalRotation: {x: -0.256841, y: 0.5792014, z: -0.6858776, w: 0.3579531}
   m_LocalPosition: {x: -1.757872e-10, y: 0.0014504232, z: -2.2642782e-10}
   m_LocalScale: {x: 0.9999999, y: 0.9999998, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -11271,7 +11303,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1930828167}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.34151876, y: -0.14043243, z: 0.17004478, w: 0.9136347}
+  m_LocalRotation: {x: 0.5610755, y: -0.12359772, z: 0.2962754, w: 0.7629802}
   m_LocalPosition: {x: 1.1175898e-10, y: 0.0015418895, z: 3.725292e-11}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -11724,7 +11756,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007196636}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.98111665, y: 0.15513197, z: 0.09191308, w: 0.06997277}
+  m_LocalRotation: {x: 0.7418491, y: 0.29393077, z: 0.14118318, w: 0.58594537}
   m_LocalPosition: {x: 0.00070415146, y: -0.00035207497, z: -0.000033372133}
   m_LocalScale: {x: 0.99999756, y: 0.9999996, z: 0.9999995}
   m_ConstrainProportionsScale: 0
